@@ -864,7 +864,7 @@ snd.addEventListener('click',()=>{bv.muted=!bv.muted;if(!bv.muted)bv.play().catc
 
 // Pause Together: shrink the live site to fit its browser and phone frames
 // load the live site only on the real website or a local preview; elsewhere the pictures stay
-if(/(\.vercel\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)){document.querySelectorAll('iframe[data-src]').forEach(f=>f.src=f.dataset.src)}else{document.querySelectorAll('iframe[data-src]').forEach(f=>f.remove())}
+if(/(\.vercel\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)){document.querySelectorAll('iframe[data-src]').forEach()}else{document.querySelectorAll('iframe[data-src]').forEach(f=>f.remove())}
 function fit(){
   document.querySelectorAll('.lv-frame').forEach(f=>{const s=f.clientWidth/1280,ifr=f.querySelector('iframe');if(!ifr)return;ifr.style.setProperty('--s',s);ifr.style.height=(f.clientHeight/s)+'px'});
   document.querySelectorAll('.lv-phone').forEach(p=>{const i=p.querySelector('iframe');if(i)i.style.setProperty('--s',p.clientWidth/390)});
